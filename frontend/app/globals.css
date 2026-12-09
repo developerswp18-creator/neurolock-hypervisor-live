@@ -1,0 +1,137 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  background: #050507;
+  overflow-x: hidden;
+  scroll-behavior: auto;
+}
+
+::selection {
+  background: rgba(245, 158, 11, 0.35);
+}
+
+/* frosted obsidian glass: layered blur, specular top edge, soft inner sheen */
+.glass {
+  position: relative;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.055) 0%, rgba(255, 255, 255, 0) 38%),
+    linear-gradient(145deg, rgba(22, 24, 33, 0.62), rgba(8, 8, 12, 0.76));
+  backdrop-filter: blur(18px) saturate(135%) brightness(0.96);
+  -webkit-backdrop-filter: blur(18px) saturate(135%) brightness(0.96);
+  border: 1px solid rgba(226, 232, 240, 0.1);
+  border-top-color: rgba(255, 255, 255, 0.15);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.07) inset,
+    0 -18px 32px -24px rgba(0, 0, 0, 0.6) inset,
+    0 14px 50px rgba(0, 0, 0, 0.55),
+    0 2px 6px rgba(0, 0, 0, 0.4);
+  contain: layout paint;
+}
+/* hairline specular highlight that fades to the edges */
+.glass::before {
+  content: "";
+  position: absolute;
+  inset: 0 12% auto 12%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+  pointer-events: none;
+}
+/* nested panels inside a station: same language, quieter */
+.glass-inner {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(0, 0, 0, 0.28));
+  border: 1px solid rgba(226, 232, 240, 0.08);
+  border-top-color: rgba(255, 255, 255, 0.15);
+  border-radius: 2px;
+}
+/* razor-sharp metrics: tabular figures and slashed zero so numbers never jitter */
+.font-mono, pre, code, .tnum {
+  font-variant-numeric: tabular-nums slashed-zero;
+  font-feature-settings: "tnum" 1, "zero" 1;
+}
+
+/* film grain jitter: the SVG seed animates; this also shifts the plate in steps (works even if SMIL seed animation is unsupported) */
+@keyframes grain-jitter {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(-4%, 3%); }
+  40% { transform: translate(3%, -5%); }
+  60% { transform: translate(-6%, -2%); }
+  80% { transform: translate(5%, 4%); }
+  100% { transform: translate(0, 0); }
+}
+.grain-jitter {
+  animation: grain-jitter 0.7s steps(6) infinite;
+}
+
+@keyframes film-flicker {
+  0%, 100% { opacity: 1; }
+  47% { opacity: 0.96; }
+  50% { opacity: 0.88; }
+  53% { opacity: 0.98; }
+}
+.film-flicker {
+  animation: film-flicker 3.4s linear infinite;
+}
+
+/* thin scrollbars inside panels */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(226, 232, 240, 0.25) transparent;
+}
+
+input[type="range"] {
+  accent-color: #f59e0b;
+}
+select option {
+  background: #0b0b10;
+}
+
+/* ---- living micro-animations inside the overview cards ---- */
+@keyframes nl-sweep-x {
+  0% { transform: translateX(-120%); }
+  100% { transform: translateX(520%); }
+}
+@keyframes nl-packet {
+  0% { left: -4%; opacity: 0; }
+  12% { opacity: 1; }
+  88% { opacity: 1; }
+  100% { left: 104%; opacity: 0; }
+}
+@keyframes nl-ring {
+  0% { transform: scale(0.5); opacity: 0.9; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+@keyframes nl-spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes nl-spin-rev {
+  to { transform: rotate(-360deg); }
+}
+@keyframes nl-ticker {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+@keyframes nl-blip {
+  0%, 100% { opacity: 0.15; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.3); }
+}
+.nl-sweep { animation: nl-sweep-x 2.6s ease-in-out infinite; }
+.nl-packet { animation: nl-packet 2.4s linear infinite; }
+.nl-ring { animation: nl-ring 1.8s ease-out infinite; }
+.nl-spin { animation: nl-spin 5s linear infinite; transform-origin: center; }
+.nl-spin-slow { animation: nl-spin 16s linear infinite; transform-origin: center; transform-box: fill-box; }
+.nl-spin-rev { animation: nl-spin-rev 10s linear infinite; transform-origin: center; transform-box: fill-box; }
+.nl-ticker { animation: nl-ticker 16s linear infinite; }
+.nl-blip { animation: nl-blip 1.6s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .nl-sweep, .nl-packet, .nl-ring, .nl-spin, .nl-spin-slow, .nl-spin-rev, .nl-ticker, .nl-blip, .grain-jitter, .film-flicker {
+    animation: none;
+  }
+}
